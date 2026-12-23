@@ -7,7 +7,21 @@ Windows, macOS and Linux, and needs only Python 3 with Tkinter.
 
 *Screenshots are from Windows, with sample data.*
 
-## Install and run
+## Download
+
+Get the file for your system from this repository's **Releases** page. These
+builds include Python, so there is nothing else to install.
+
+| System | File | First run |
+|--------|------|-----------|
+| Windows | `TimesheetTracker-windows.exe` | If SmartScreen appears, click **More info**, then **Run anyway** |
+| macOS (Apple Silicon) | `TimesheetTracker-macos-apple-silicon.zip` | Unzip and open. If macOS blocks it, go to **System Settings > Privacy & Security** and click **Open Anyway** |
+| macOS (Intel) | `TimesheetTracker-macos-intel.zip` | Same as above |
+| Linux (x86-64) | `TimesheetTracker-linux.tar.gz` | `tar -xzf TimesheetTracker-linux.tar.gz`, then `./TimesheetTracker` |
+
+The warnings appear because the builds are not code-signed.
+
+## Run from source
 
 | System  | Setup (once) | Start |
 |---------|--------------|-------|
@@ -84,3 +98,17 @@ editing.
 | What the Edit box accepts | `edited()` |
 | Window layout | `Tracker.__init__` and `build_table()` |
 | Start and stop behavior | `toggle()` and `stop()` |
+
+## Making a release
+
+GitHub Actions builds every download (see `.github/workflows/release.yml`).
+Commit and push your changes, then push a new version tag:
+
+```
+git tag v1.0
+git push origin v1.0
+```
+
+The release appears once all the builds finish. To try a build without releasing,
+open the **Actions** tab, choose **Build and release** and click **Run workflow**.
+The files are attached to that run.
